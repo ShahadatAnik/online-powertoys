@@ -5,14 +5,20 @@ import {
   CalendarHeart,
   CaseSensitive,
   Fingerprint,
+  Images,
   LetterText,
   WrapText,
 } from "lucide-react"
 import type { FileRoutesByTo } from "@/routeTree.gen"
 
-export type ToolCategory = "Text" | "Developer" | "Date & Time"
+export type ToolCategory = "Text" | "Developer" | "Images" | "Date & Time"
 
-export const toolCategories: readonly ToolCategory[] = ["Text", "Developer", "Date & Time"]
+export const toolCategories: readonly ToolCategory[] = [
+  "Text",
+  "Developer",
+  "Images",
+  "Date & Time",
+]
 
 /** URL-fragment id for a category section on the home page, e.g. "date-time". */
 export const categoryId = (category: ToolCategory) =>
@@ -279,6 +285,69 @@ export const tools = [
     category: "Developer",
     icon: Fingerprint,
     keywords: ["uuid", "guid", "random", "id", "unique", "v4"],
+    isNew: true,
+  },
+  {
+    path: "/tools/screenshot-keeper",
+    title: "Screenshot Keeper",
+    summary: "Paste screenshots, keep them, annotate later.",
+    description:
+      "Paste or drop screenshots to keep a private, searchable history in your browser, then crop, annotate, add text or pixelate private details whenever you need to.",
+    seoTitle: "Paste, Save & Annotate Screenshots Online",
+    metaDescription:
+      "Paste screenshots with Ctrl+V or ⌘V and keep a private history in your browser. Crop, draw arrows, add text and pixelate secrets later. Free, no upload.",
+    howTo: [
+      "Copy a screenshot to the clipboard: Win+Shift+S on Windows, or ⌘+Ctrl+Shift+4 on a Mac.",
+      "Press Ctrl+V or ⌘V on this page to save it. You can also drop image files or choose them from disk.",
+      "Open any screenshot to zoom in, add a note, pin it to the top, copy it or download it.",
+      "Choose Edit to crop, draw arrows and boxes, highlight, add text or pixelate private details. The original is always kept.",
+    ],
+    faqs: [
+      {
+        question: "Where are my screenshots stored?",
+        answer:
+          "In your browser’s IndexedDB storage on this device. They are never uploaded. The page asks the browser to keep the storage persistent so it isn’t cleared automatically when disk space runs low.",
+      },
+      {
+        question: "Can it save screenshots automatically?",
+        answer:
+          "Yes, in Chrome and Edge on a computer, while the page is open. Choose your screenshots folder (Pictures › Screenshots on Windows 11, the Desktop on a Mac) and new captures appear by themselves, or turn on clipboard saving to keep each new screenshot when you switch back to the tab. Captures taken while the page is closed are picked up from the folder next time.",
+      },
+      {
+        question: "How many screenshots can I keep?",
+        answer:
+          "Usually hundreds of megabytes to several gigabytes, depending on your browser and free disk space. The storage meter on the page shows how much you are using.",
+      },
+      {
+        question: "Will my screenshots show up on my other computer?",
+        answer:
+          "No. Browser storage belongs to one browser on one device, so each computer keeps its own history. Nothing is synced or uploaded.",
+      },
+      {
+        question: "Can I change or undo an edit later?",
+        answer:
+          "Yes. Edits are saved separately from the original image, so you can edit again or choose Revert to original at any time. Copy and Download export the edited version.",
+      },
+      {
+        question: "Why did my screenshots disappear?",
+        answer:
+          "Clearing your browser’s site data removes them, private windows don’t keep them, and Safari deletes a site’s storage after 7 days without a visit. Download any screenshot you need to keep for good.",
+      },
+    ],
+    category: "Images",
+    icon: Images,
+    keywords: [
+      "screenshot",
+      "paste image",
+      "clipboard",
+      "annotate",
+      "crop",
+      "markup",
+      "redact",
+      "blur",
+      "image history",
+      "auto save screenshots",
+    ],
     isNew: true,
   },
   {

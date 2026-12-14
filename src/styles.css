@@ -236,3 +236,49 @@
     transition: none;
   }
 }
+
+/*
+ * Screenshot viewer: moving between screenshots ("depth"). The old image sinks back and away,
+ * the new one rises into place from the side it comes from. Each image layer gets
+ * data-phase="enter" or "exit" and --dir (1 = next, -1 = previous).
+ */
+.viewer-layer {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+.viewer-layer[data-phase="enter"] {
+  animation-name: viewer-depth-in;
+}
+.viewer-layer[data-phase="exit"] {
+  animation-name: viewer-depth-out;
+  animation-duration: 260ms;
+}
+@keyframes viewer-depth-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(10% * var(--dir))) scale(0.9);
+  }
+}
+@keyframes viewer-depth-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(-10% * var(--dir))) scale(0.9);
+  }
+}
+
+/* Reduced motion: a quick cross-fade instead. */
+@media (prefers-reduced-motion: reduce) {
+  .viewer-layer[data-phase] {
+    animation: viewer-fade 150ms ease-out both;
+  }
+  .viewer-layer[data-phase="exit"] {
+    animation-direction: reverse;
+  }
+}
+@keyframes viewer-fade {
+  from {
+    opacity: 0;
+  }
+}

@@ -16,6 +16,7 @@ import { Route as ToolsBase64RouteImport } from './routes/tools/base64'
 import { Route as ToolsCaseConverterRouteImport } from './routes/tools/case-converter'
 import { Route as ToolsJsonFormatterRouteImport } from './routes/tools/json-formatter'
 import { Route as ToolsLineToSpaceRouteImport } from './routes/tools/line-to-space'
+import { Route as ToolsScreenshotKeeperRouteImport } from './routes/tools/screenshot-keeper'
 import { Route as ToolsUuidGeneratorRouteImport } from './routes/tools/uuid-generator'
 import { Route as ToolsWordCounterRouteImport } from './routes/tools/word-counter'
 
@@ -54,6 +55,11 @@ const ToolsLineToSpaceRoute = ToolsLineToSpaceRouteImport.update({
   path: '/tools/line-to-space',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsScreenshotKeeperRoute = ToolsScreenshotKeeperRouteImport.update({
+  id: '/tools/screenshot-keeper',
+  path: '/tools/screenshot-keeper',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolsUuidGeneratorRoute = ToolsUuidGeneratorRouteImport.update({
   id: '/tools/uuid-generator',
   path: '/tools/uuid-generator',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/tools/case-converter': typeof ToolsCaseConverterRoute
   '/tools/json-formatter': typeof ToolsJsonFormatterRoute
   '/tools/line-to-space': typeof ToolsLineToSpaceRoute
+  '/tools/screenshot-keeper': typeof ToolsScreenshotKeeperRoute
   '/tools/uuid-generator': typeof ToolsUuidGeneratorRoute
   '/tools/word-counter': typeof ToolsWordCounterRoute
 }
@@ -84,6 +91,7 @@ export interface FileRoutesByTo {
   '/tools/case-converter': typeof ToolsCaseConverterRoute
   '/tools/json-formatter': typeof ToolsJsonFormatterRoute
   '/tools/line-to-space': typeof ToolsLineToSpaceRoute
+  '/tools/screenshot-keeper': typeof ToolsScreenshotKeeperRoute
   '/tools/uuid-generator': typeof ToolsUuidGeneratorRoute
   '/tools/word-counter': typeof ToolsWordCounterRoute
 }
@@ -96,6 +104,7 @@ export interface FileRoutesById {
   '/tools/case-converter': typeof ToolsCaseConverterRoute
   '/tools/json-formatter': typeof ToolsJsonFormatterRoute
   '/tools/line-to-space': typeof ToolsLineToSpaceRoute
+  '/tools/screenshot-keeper': typeof ToolsScreenshotKeeperRoute
   '/tools/uuid-generator': typeof ToolsUuidGeneratorRoute
   '/tools/word-counter': typeof ToolsWordCounterRoute
 }
@@ -109,6 +118,7 @@ export interface FileRouteTypes {
     | '/tools/case-converter'
     | '/tools/json-formatter'
     | '/tools/line-to-space'
+    | '/tools/screenshot-keeper'
     | '/tools/uuid-generator'
     | '/tools/word-counter'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/tools/case-converter'
     | '/tools/json-formatter'
     | '/tools/line-to-space'
+    | '/tools/screenshot-keeper'
     | '/tools/uuid-generator'
     | '/tools/word-counter'
   id:
@@ -131,6 +142,7 @@ export interface FileRouteTypes {
     | '/tools/case-converter'
     | '/tools/json-formatter'
     | '/tools/line-to-space'
+    | '/tools/screenshot-keeper'
     | '/tools/uuid-generator'
     | '/tools/word-counter'
   fileRoutesById: FileRoutesById
@@ -143,6 +155,7 @@ export interface RootRouteChildren {
   ToolsCaseConverterRoute: typeof ToolsCaseConverterRoute
   ToolsJsonFormatterRoute: typeof ToolsJsonFormatterRoute
   ToolsLineToSpaceRoute: typeof ToolsLineToSpaceRoute
+  ToolsScreenshotKeeperRoute: typeof ToolsScreenshotKeeperRoute
   ToolsUuidGeneratorRoute: typeof ToolsUuidGeneratorRoute
   ToolsWordCounterRoute: typeof ToolsWordCounterRoute
 }
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsLineToSpaceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/screenshot-keeper': {
+      id: '/tools/screenshot-keeper'
+      path: '/tools/screenshot-keeper'
+      fullPath: '/tools/screenshot-keeper'
+      preLoaderRoute: typeof ToolsScreenshotKeeperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tools/uuid-generator': {
       id: '/tools/uuid-generator'
       path: '/tools/uuid-generator'
@@ -223,6 +243,7 @@ const rootRouteChildren: RootRouteChildren = {
   ToolsCaseConverterRoute: ToolsCaseConverterRoute,
   ToolsJsonFormatterRoute: ToolsJsonFormatterRoute,
   ToolsLineToSpaceRoute: ToolsLineToSpaceRoute,
+  ToolsScreenshotKeeperRoute: ToolsScreenshotKeeperRoute,
   ToolsUuidGeneratorRoute: ToolsUuidGeneratorRoute,
   ToolsWordCounterRoute: ToolsWordCounterRoute,
 }
