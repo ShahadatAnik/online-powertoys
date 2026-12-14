@@ -7,7 +7,7 @@ import { toolCategories, tools } from "@/lib/tools"
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-border/60 bg-muted/30">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.5fr_repeat(3,1fr)]">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.5fr_repeat(4,1fr)]">
         <div className="space-y-3">
           <p className="flex items-center gap-3 font-display text-2xl leading-none">
             <LogoMark className="size-9" />

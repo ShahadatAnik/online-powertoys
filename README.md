@@ -13,18 +13,26 @@
 
 ## Tools
 
-| Category    | Tool                     | Route                   |
-| ----------- | ------------------------ | ----------------------- |
-| Text        | Line to Space Converter  | `/tools/line-to-space`  |
-| Text        | Word & Character Counter | `/tools/word-counter`   |
-| Text        | Case Converter           | `/tools/case-converter` |
-| Developer   | JSON Formatter           | `/tools/json-formatter` |
-| Developer   | Base64 Encoder / Decoder | `/tools/base64`         |
-| Developer   | UUID Generator           | `/tools/uuid-generator` |
-| Date & Time | Age Calculator           | `/tools/age-calculator` |
+| Category    | Tool                     | Route                      |
+| ----------- | ------------------------ | -------------------------- |
+| Text        | Line to Space Converter  | `/tools/line-to-space`     |
+| Text        | Word & Character Counter | `/tools/word-counter`      |
+| Text        | Case Converter           | `/tools/case-converter`    |
+| Developer   | JSON Formatter           | `/tools/json-formatter`    |
+| Developer   | Base64 Encoder / Decoder | `/tools/base64`            |
+| Developer   | UUID Generator           | `/tools/uuid-generator`    |
+| Images      | Screenshot Keeper        | `/tools/screenshot-keeper` |
+| Date & Time | Age Calculator           | `/tools/age-calculator`    |
 
 Also included: a ⌘K / Ctrl+K command palette, light/dark/system themes, inputs saved per tool in
 `localStorage`, and per-page SEO metadata with a sitemap.
+
+Screenshot Keeper stores images in IndexedDB (localStorage only holds about 5 MB of text). Edits
+(crop, arrows, boxes, pen, highlighter, text, pixelate) are saved separately from the original, so
+they can be changed or reverted later. Copy and Download export the edited image. In Chrome and
+Edge it can also save screenshots automatically while the page is open, by watching a folder (File
+System Access API) or reading the clipboard when the tab regains focus. A small greyscale
+fingerprint stops one capture from being saved twice when it arrives both ways.
 
 ## Stack
 
